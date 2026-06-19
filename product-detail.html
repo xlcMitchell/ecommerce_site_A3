@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Aotearoa Adventure Gear</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="css/custom-style.css" rel="stylesheet">
+   
+</head>
+<body>
+
+    <header class="border-bottom py-2">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white container">
+            <div class="container-fluid d-flex justify-content-between">
+                
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/logo.png" alt="Aotearoa Adventure Gear" height="40">
+                </a>
+
+                <div class="d-flex align-items-center">
+                    <ul class="navbar-nav d-none d-lg-flex flex-row gap-3 me-4 text-muted">
+                        <li class="nav-item"><a class="nav-link text-muted" href="index.html">Home</a></li>
+                        <li class="nav-item text-muted p-2 d-none d-lg-block">|</li>
+                        <li class="nav-item"><a class="nav-link text-muted" href="about.html">About</a></li>
+                        <li class="nav-item text-muted p-2 d-none d-lg-block">|</li>
+                        <li class="nav-item"><a class="nav-link text-muted" href="shop.html">Shop</a></li>
+                        <li class="nav-item text-muted p-2 d-none d-lg-block">|</li>
+                        <li class="nav-item"><a class="nav-link text-muted" href="help.html">Help</a></li>
+                    </ul>
+                    
+                    <a href="cart.html" class="btn btn-dark">
+                        <i class="bi bi-cart3 me-2"></i>Your Cart
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5" itemscope itemtype="https://schema.org/Product">
+        <section class="row g-5 mb-5">
+            <div class="col-md-6">
+                <div class="wireframe-img rounded ratio ratio-1x1 w-100">
+                    <img id="detail-product-image" itemprop="image" src="assets/icon_placeholder_large.png" class="img-fluid p-5" alt="Product Image">
+                </div>
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-center">
+                <h1 id="detail-product-name" itemprop="name" class="display-6 text-dark mb-2">Product title</h1>
+                
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <div class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i></div>
+                    <span class="small text-muted">5 reviews</span>
+                </div>
+
+                <div class="row align-items-center g-3 mb-4" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <div class="col-auto">
+                        <span class="display-5 text-dark fw-normal"><span itemprop="priceCurrency" content="NZD">$</span><span id="detail-product-price" itemprop="price" content="1232">1232</span></span>
+                    </div>
+                    <div class="col-sm-5">
+                        <select class="form-select form-select-lg text-muted">
+                            <option selected disabled>Select Model</option>
+                            <option value="1">Standard Alpine Pack</option>
+                            <option value="2">Pro Expedition Pack</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="detail-product-description" itemprop="description" class="text-muted mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                
+                <button onclick="addToCart()" type="button" class="btn btn-dark btn-lg px-5 align-self-start">Add To Cart</button>
+            </div>
+        </section>
+
+        <hr class="my-5 opacity-25">
+
+     <section class="mb-5">
+            <h3 class="text-center fw-light mb-4">Similar Products</h3>
+            <div class="row row-cols-1 row-cols-md-3 g-4" id="dynamic-similar-products-target"></div>
+        </section>
+
+        <hr class="my-5 opacity-25">
+
+        <section class="max-w-800 mx-auto">
+            <h3 class="fw-light mb-4">Reviews</h3>
+            
+            <div class="d-flex gap-4 border-bottom pb-4 mb-4">
+                <div class="wireframe-img rounded-circle flex-shrink-0 d-none d-sm-flex" style="width: 60px; height: 60px;"><i class="bi bi-person h4 m-0 text-muted"></i></div>
+                <div>
+                    <h5 class="text-dark h6 mb-0">JOHN DOE</h5>
+                    <span class="text-muted variant-date text-uppercase" style="font-size:0.75rem">August 14, 2018</span>
+                    <div class="star-rating my-1 small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+                    <p class="text-muted mt-2 small">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </div>
+            </div>
+
+            <div class="d-flex gap-4">
+                <div class="wireframe-img rounded-circle flex-shrink-0 d-none d-sm-flex" style="width: 60px; height: 60px;"><i class="bi bi-person h4 m-0 text-muted"></i></div>
+                <div>
+                    <h5 class="text-dark h6 mb-0">JOHN DOE</h5>
+                    <span class="text-muted variant-date text-uppercase" style="font-size:0.75rem">August 14, 2018</span>
+                    <div class="star-rating my-1 small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+                    <p class="text-muted mt-2 small">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top py-4 bg-white mt-5">
+        <div class="container d-flex flex-column align-items-center text-center gap-2 text-muted small">
+            <div class="d-flex gap-3 text-uppercase justify-content-center flex-wrap">
+                <a href="index.html" class="text-muted text-decoration-none">Home</a> | 
+                <a href="about.html" class="text-muted text-decoration-none">About</a> | 
+                <a href="shop.html" class="text-muted text-decoration-none">Shop</a> | 
+                <a href="help.html" class="text-muted text-decoration-none">Help</a>
+            </div>
+            <div class="mt-1">&copy; Aotearoa Adventure Gear</div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    
+    <script src="js/product-data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

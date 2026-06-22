@@ -12,10 +12,7 @@ try {
     // Set error mode so database errors are easy to see during development
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // TEMPORARY SUCCESS CHECK (Remove or comment this out later!)
-    echo "<p style='color: green; font-family: sans-serif; font-weight: bold;'>
-          Success! Connected to the '" . DB_NAME . "' database using user '" . DB_USER . "' flawlessly.
-          </p>";
+   
 
 } catch (PDOException $e) {
     // Stop the page if the connection fails

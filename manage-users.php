@@ -44,7 +44,7 @@ $usersList = $stmt->fetchAll();
 
         <div class="d-flex justify-content-end mb-3">
             <button class="btn btn-dark bg-secondary border-0 rounded-0 px-4 py-2" data-bs-toggle="modal" data-bs-target="#addModal">
-                Add New Account Object
+                Add New User
             </button>
         </div>
 
@@ -76,12 +76,12 @@ $usersList = $stmt->fetchAll();
                             <button class="btn btn-sm btn-light border rounded-0 me-1 px-3 py-1 text-dark" 
                                     onclick="populateEditModal(<?= htmlspecialchars(json_encode($u)); ?>)"
                                     data-bs-toggle="modal" data-bs-target="#editModal">
-                                Modify
+                                Edit
                             </button>
                             <a href="admin-process.php?action=delete&id=<?= $u['Userid']; ?>" 
                                class="btn btn-sm btn-danger rounded-0 px-3 py-1"
                                onclick="return confirm('Confirm profile execution drop tracking on targeted row identification key?');">
-                                Purge
+                                Delete
                             </a>
                         </td>
                     </tr>
@@ -95,22 +95,22 @@ $usersList = $stmt->fetchAll();
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded-0 border shadow-sm">
                 <div class="modal-header bg-light rounded-0">
-                    <h5 class="modal-title fw-light">Initialize New System Profile</h5>
+                    <h5 class="modal-title fw-light">Add New User</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="admin-process.php" method="POST" class="modal-body p-4">
                     <input type="hidden" name="action" value="create">
                     
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-muted">Full Legal Name</label>
+                        <label class="form-label small fw-bold text-muted">Full  Name</label>
                         <input type="text" name="full_name" class="form-control rounded-0" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-muted">Email Address Anchor</label>
+                        <label class="form-label small fw-bold text-muted">Email Address </label>
                         <input type="email" name="email" class="form-control rounded-0" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-muted">Access Matrix Level</label>
+                        <label class="form-label small fw-bold text-muted">Access  Level</label>
                         <select name="access_level" class="form-select rounded-0">
                             <option value="Customer">Customer</option>
                             <option value="Salesperson">Salesperson</option>
@@ -126,12 +126,12 @@ $usersList = $stmt->fetchAll();
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-muted">Authentication Code Passphrase</label>
+                        <label class="form-label small fw-bold text-muted">Password</label>
                         <input type="password" name="password" class="form-control rounded-0" required>
                     </div>
                     <div class="d-flex justify-content-end gap-2 mt-4">
-                        <button type="button" class="btn btn-light rounded-0 border px-4" data-bs-dismiss="modal">Abort</button>
-                        <button type="submit" class="btn btn-secondary rounded-0 px-4">Commit Entry</button>
+                        <button type="button" class="btn btn-light rounded-0 border px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-secondary rounded-0 px-4">Save</button>
                     </div>
                 </form>
             </div>
@@ -142,7 +142,7 @@ $usersList = $stmt->fetchAll();
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded-0 border shadow-sm">
                 <div class="modal-header bg-light rounded-0">
-                    <h5 class="modal-title fw-light">Modify Account Profile Attributes</h5>
+                    <h5 class="modal-title fw-light">Modify User Profile </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="admin-process.php" method="POST" class="modal-body p-4">
@@ -158,7 +158,7 @@ $usersList = $stmt->fetchAll();
                         <input type="email" name="email" id="edit_email" class="form-control rounded-0" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label small fw-bold text-muted">Access Matrix Level</label>
+                        <label class="form-label small fw-bold text-muted">Access  Level</label>
                         <select name="access_level" id="edit_role" class="form-select rounded-0">
                             <option value="Customer">Customer</option>
                             <option value="Salesperson">Salesperson</option>
@@ -179,7 +179,7 @@ $usersList = $stmt->fetchAll();
                     </div>
                     <div class="d-flex justify-content-end gap-2 mt-4">
                         <button type="button" class="btn btn-light rounded-0 border px-4" data-bs-dismiss="modal">Dismiss</button>
-                        <button type="submit" class="btn btn-secondary rounded-0 px-4">Execute Update</button>
+                        <button type="submit" class="btn btn-secondary rounded-0 px-4">Update</button>
                     </div>
                 </form>
             </div>

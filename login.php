@@ -1,5 +1,11 @@
 <?php 
 session_start(); 
+
+// Generate a CSRF token if it doesn't exist
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    $_SESSION['csrf_token_time'] = time(); // Save the creation timestamp
+}
 // Bootstrap CDN 
 //include 'header-bootstrap.php'; 
 ?>
@@ -58,7 +64,8 @@ session_start();
 
             <form action="admin-process.php" method="POST">
                 <input type="hidden" name="action" value="login">
-                
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
+
                 <div class="mb-3">
                     <label class="form-label small fw-bold text-secondary">Email Address</label>
                     <input type="email" name="email" class="form-control rounded-0" placeholder="Enter Email" required>

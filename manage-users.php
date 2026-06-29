@@ -78,11 +78,13 @@ $usersList = $stmt->fetchAll();
                                     data-bs-toggle="modal" data-bs-target="#editModal">
                                 Edit
                             </button>
-                            <a href="admin-process.php?action=delete&id=<?= $u['Userid']; ?>" 
-                               class="btn btn-sm btn-danger rounded-0 px-3 py-1"
-                               onclick="return confirm('Confirm profile execution drop tracking on targeted row identification key?');">
-                                Delete
+
+                           <a href="admin-process.php?action=delete&id=<?= $u['Userid']; ?>&csrf_token=<?= $_SESSION['csrf_token']; ?>" 
+                              class="btn btn-sm btn-danger rounded-0 px-3 py-1"
+                              onclick="return confirm('Confirm profile execution drop tracking on targeted row identification key?');">
+                              Delete
                             </a>
+                            
                         </td>
                     </tr>
                     <?php endforeach; ?>
@@ -98,9 +100,11 @@ $usersList = $stmt->fetchAll();
                     <h5 class="modal-title fw-light">Add New User</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+
+                <!--Add User Form-->
                 <form action="admin-process.php" method="POST" class="modal-body p-4">
                     <input type="hidden" name="action" value="create">
-                    
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-muted">Full  Name</label>
                         <input type="text" name="full_name" class="form-control rounded-0" required>
@@ -145,10 +149,13 @@ $usersList = $stmt->fetchAll();
                     <h5 class="modal-title fw-light">Modify User Profile </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+
+                <!--Edit User Form-->
                 <form action="admin-process.php" method="POST" class="modal-body p-4">
                     <input type="hidden" name="action" value="update">
                     <input type="hidden" name="userid" id="edit_userid">
-                    
+                   <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
+
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-muted">Full Identity Mapping</label>
                         <input type="text" name="full_name" id="edit_name" class="form-control rounded-0" required>

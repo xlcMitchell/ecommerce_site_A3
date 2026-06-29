@@ -5,6 +5,43 @@
 session_start();
 require_once 'dbconnect.php';
 
+// Verify that the request is a POST request
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Check if the CSRF token is present in the request and in the session
+    if (isset($_POST['csrf_token'], $_SESSION['csrf_token'])) {
+        // Check if the token has not expired (e.g., valid for 5 minutes)
+        $max_time = 7200; // max time lengthened 
+        if (time() - $_SESSION['csrf_token_time'] <= $max_time) {
+            // Verify that the token matches
+            if (hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+                // Token is valid; proceed with form processing
+                echo "Form submitted successfully!";
+ 
+                // Perform other operations with the form data
+ 
+                // Regenerate the token after use
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                $_SESSION['csrf_token_time'] = time();
+            } else {
+                // Invalid CSRF token; handle the error
+                header('HTTP/1.1 400 Bad Request');
+                echo "An error occurred with your request. Please try again.";
+                exit;
+            }
+        } else {
+            // Token expired; handle the error
+            header('HTTP/1.1 400 Bad Request');
+            echo "The CSRF token has expired. Please reload the page and try again.";
+            exit;
+        }
+    } else {
+        // Missing token; handle the error
+        header('HTTP/1.1 400 Bad Request');
+        echo "An error occurred with your request. Please try again.";
+        exit;
+    }
+}
+
 // --- SECTION 1: AUTHENTICATION HANDLING ---
 if (isset($_POST['action']) && $_POST['action'] === 'login') {
     $email = trim($_POST['email']);
@@ -16,7 +53,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'login') {
         exit();
     }
 
-    // Query the database schema exactly using verified column descriptors
+    // Query the database 
     $stmt = $pdo->prepare("SELECT * FROM users WHERE Email_address = :email LIMIT 1");
     $stmt->execute(['email' => $email]);
     $user = $stmt->fetch();
@@ -128,6 +165,10 @@ if (isset($_POST['action']) && $_POST['action'] === 'update') {
 
 // --- SECTION 4: DELETE USER OPERATION ---
 if (isset($_GET['action']) && $_GET['action'] === 'delete') {
+
+     if (!isset($_GET['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_GET['csrf_token'])) {
+        die("CSRF token validation failed on deletion request.");
+    }
     $targetId = intval($_GET['id']);
 
     // Preventive isolation: Lock user from dropping their own session execution container
